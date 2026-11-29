@@ -1,0 +1,38 @@
+import java.util.Scanner;
+
+public class Questao01 {
+    static void insertionSort(int[] v) {
+        for (int i = 1; i < v.length; i++) {
+            int chave = v[i];
+            int j = i - 1;
+            while (j >= 0 && v[j] > chave) {
+                v[j + 1] = v[j];
+                j--;
+            }
+            v[j + 1] = chave;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int p = sc.nextInt();
+        for (int k = 1; k <= p; k++) {
+            int n = sc.nextInt();
+            int[] v = new int[n];
+            for (int i = 0; i < n; i++) v[i] = sc.nextInt();
+
+            insertionSort(v);
+
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < n; i++) {
+                if (i > 0) sb.append(" ");
+                sb.append(v[i]);
+            }
+            double mediana = (n % 2 == 1) ? v[n / 2] : (v[n / 2 - 1] + v[n / 2]) / 2.0;
+
+            System.out.println("Vendas ordenadas do produto " + k + ": " + sb);
+            System.out.println("Mediana das vendas do produto " + k + ": " + mediana);
+        }
+        sc.close();
+    }
+}
